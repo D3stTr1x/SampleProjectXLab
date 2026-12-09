@@ -6,8 +6,10 @@ namespace Movement
     {
         private readonly PlayerMovementView m_playerMovementView;
         private readonly PlayerMovementModel m_playerMovementModel;
+        private readonly InputActiion m_inputAction;
 
         public PlayerMovementController(
+            InputActiionMap 
             PlayerMovementView playerMovementView,
             PlayerMovementModel playerMovementModel)
         {
@@ -18,6 +20,12 @@ namespace Movement
         public void Enter()
         {
 
+        }
+
+        public void Update()
+        {
+           m_inputAction =
+           var test = m_inputAction.ReadValue<
         }
 
         public void Exit()
