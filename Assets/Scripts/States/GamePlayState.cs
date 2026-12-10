@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using States.Interfaces;
 using Movement;
 using SO;
+using Camera;
 
 namespace States
 {
@@ -11,23 +12,29 @@ namespace States
         private readonly PlayerSpawnController m_playerSpawnController;
         private readonly PlayerMovementController m_playerMovementController;
         private readonly InputActionMap m_actionMap;
+        private readonly FollowCamera m_followCamera;
+        private readonly PlayerMovementModel m_playerMovementModel;
 
         public GamePlayState(
             Transform spawnPoint,
             PlayerMovementView playerMovement,
             InputActionMap actionMap, 
-            PlayerConfig playerConfig)
+            PlayerConfig playerConfig,
+            FollowCamera followCamera)
         {
             m_actionMap = actionMap;
-            var playerMovementModel = new PlayerMovementModel(playerConfig);
-            m_playerSpawnController = new PlayerSpawnController(spawnPoint, playerMovement, playerMovementModel);
-            m_playerMovementController = new PlayerMovementController(playerMovementModel, m_actionMap);
+            m_followCamera = followCamera;
+            m_playerMovementModel = new PlayerMovementModel(playerConfig);
+            m_playerSpawnController = new PlayerSpawnController(spawnPoint, playerMovement, m_playerMovementModel);
+            m_playerMovementController = new PlayerMovementController(m_playerMovementModel, m_actionMap);
         }
 
         public void Enter()
         {
             m_playerSpawnController.Enter();
             m_playerMovementController.Enter();
+
+            m_followCamera.SetTarget(m_playerMovementModel.PlayerMovementView.transform);
         }
 
         public void Exit()

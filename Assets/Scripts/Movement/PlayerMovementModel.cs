@@ -5,6 +5,8 @@ namespace Movement
 {
     public class PlayerMovementModel
     {
+        public PlayerMovementView PlayerMovementView => m_playerMovementView;
+
         private readonly PlayerConfig m_playerConfig;
         private PlayerMovementView m_playerMovementView;
 

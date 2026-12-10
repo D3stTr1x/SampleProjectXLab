@@ -1,5 +1,6 @@
 using SO;
 using States;
+using Camera;
 using Movement;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,6 +13,7 @@ namespace Source
         [SerializeField] private Transform m_playerSpawnPoint;
         [SerializeField] private PlayerMovementView m_playerMovement;
         [SerializeField] private PlayerConfig m_playerConfig;
+        [SerializeField] private FollowCamera m_followCamera;
 
         private StateMachine m_stateMachine;
 
@@ -20,7 +22,8 @@ namespace Source
            m_stateMachine = new StateMachine();
            InputActionMap actionMap = m_inputActionAsset.FindActionMap("Player");
 
-           m_stateMachine.Register(new GamePlayState(m_playerSpawnPoint, m_playerMovement, actionMap, m_playerConfig));
+           m_stateMachine.Register(new GamePlayState(m_playerSpawnPoint, m_playerMovement, actionMap, m_playerConfig,
+           m_followCamera));
 
            m_stateMachine.ChangeState<GamePlayState>();
         }

@@ -350,7 +350,7 @@ Transform:
   m_GameObject: {fileID: 654916833}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.87, z: -16.83}
+  m_LocalPosition: {x: 0, y: 4.47, z: -16.83}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -550,6 +550,7 @@ GameObject:
   - component: {fileID: 1734409483}
   - component: {fileID: 1734409482}
   - component: {fileID: 1734409485}
+  - component: {fileID: 1734409486}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -675,6 +676,19 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1734409486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1734409481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9869853439c95f45ab8ea3ceb4b0691, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Camera.FollowCamera
+  m_offset: {x: 0, y: 12, z: -8}
 --- !u!1 &1739572315
 GameObject:
   m_ObjectHideFlags: 0
@@ -925,6 +939,7 @@ MonoBehaviour:
   m_playerSpawnPoint: {fileID: 654916834}
   m_playerMovement: {fileID: 3602048579701886459, guid: 54a26ef2b92c4574593c376614f5e1c5, type: 3}
   m_playerConfig: {fileID: 11400000, guid: 9d817ea0a33ec0441bd84bef1505392b, type: 2}
+  m_followCamera: {fileID: 0}
 --- !u!4 &1885473234
 Transform:
   m_ObjectHideFlags: 0
