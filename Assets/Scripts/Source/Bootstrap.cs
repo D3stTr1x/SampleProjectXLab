@@ -1,3 +1,4 @@
+using SO;
 using States;
 using Movement;
 using UnityEngine;
@@ -10,20 +11,23 @@ namespace Source
         [SerializeField] private InputActionAsset m_inputActionAsset;
         [SerializeField] private Transform m_playerSpawnPoint;
         [SerializeField] private PlayerMovementView m_playerMovement;
+        [SerializeField] private PlayerConfig m_playerConfig;
 
         private StateMachine m_stateMachine;
 
         private void Awake()
         {
            m_stateMachine = new StateMachine();
-           InputActionAsset actionMap = m_inputActionAsset.FindActionMap("Player");
-           InputAction moveInputAction = actionMap.FindAction("Move");
-           var input = moveInputAction.ReadValue<Vector2>();
-           Vector3 direction = new Vector3(input.x, 0, input.y);
+           InputActionMap actionMap = m_inputActionAsset.FindActionMap("Player");
 
-           m_stateMachine.Register(new GamePlayState(m_playerSpawnPoint, m_playerMovement));
+           m_stateMachine.Register(new GamePlayState(m_playerSpawnPoint, m_playerMovement, actionMap, m_playerConfig));
 
            m_stateMachine.ChangeState<GamePlayState>();
+        }
+
+        private void Update()
+        {
+            m_stateMachine.Update();
         }
     }
 }

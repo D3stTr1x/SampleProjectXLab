@@ -20,5 +20,13 @@ namespace States
         m_currentState = m_states[typeof(TState)];
         m_currentState.Enter();
        }
+
+       public void Update()
+       {
+            if (m_currentState is IUpdatable updatable)
+            {
+                updatable.Update();
+            }
+       }
     }
 }

@@ -1,4 +1,4 @@
-namespace Golf.ScriptsGolf.States.Interfaces
+namespace States.Interfaces
 {
     public interface IUpdatable
     {
