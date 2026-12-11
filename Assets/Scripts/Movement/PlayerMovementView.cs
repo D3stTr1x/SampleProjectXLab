@@ -12,5 +12,10 @@ namespace Movement
         {
             m_agent.Move(movement);
         }
+
+        public void Wrap(Vector3 movement)
+        {
+            m_agent.Warp(movement);
+        }
     }
 }

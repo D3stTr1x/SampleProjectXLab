@@ -1,4 +1,5 @@
 using SO;
+using Dash;
 using Pause;
 using States;
 using Camera;
@@ -16,6 +17,8 @@ namespace Source
         [SerializeField] private PlayerConfig m_playerConfig;
         [SerializeField] private FollowCamera m_followCamera;
         [SerializeField] private PauseView m_pauseView;
+        [SerializeField] private DashView m_playerDashView;
+
 
         private StateMachine m_stateMachine;
 
@@ -26,7 +29,7 @@ namespace Source
             InputActionMap uiActionMap = m_inputActionAsset.FindActionMap("UI");
 
            m_stateMachine.Register(new GamePlayState(m_playerSpawnPoint, m_playerMovement, playerActionMap, m_playerConfig,
-                m_followCamera));
+                m_followCamera, m_playerDashView));
             m_stateMachine.Register(new PauseState(m_pauseView, uiActionMap, m_stateMachine));
            m_stateMachine.ChangeState<GamePlayState>();
         }
