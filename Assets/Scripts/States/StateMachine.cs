@@ -11,6 +11,7 @@ namespace States
        
        private IGameState m_currentState => m_stateStack.Count > 0 ? m_stateStack.Peek() : null;
 
+
        public void Register(IGameState state)
        {
             m_states.Add(state.GetType(), state);

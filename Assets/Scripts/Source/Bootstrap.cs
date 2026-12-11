@@ -48,7 +48,10 @@ namespace Source
 
         private void GoPause(bool isFocused)
         {
-            m_stateMachine.PushState<PauseState>();
+            if(!isFocused)
+            {
+                m_stateMachine.PushState<PauseState>();
+            }
         }
     }
 }
