@@ -1,9 +1,10 @@
-using Pause;
+using TopDownSample.Pause;
 using UnityEngine.InputSystem;
-using States;
-using States.Interfaces;
+using TopDownSample.States;
+using TopDownSample.States.Interfaces;
+using TopDownSample.Input;
 
-namespace States
+namespace TopDownSample.States
 {
     public class PauseState : IGameState, IActivate
     {
@@ -15,7 +16,7 @@ namespace States
 
         public PauseState(PauseView pauseView, InputActionMap inputActionMap, StateMachine stateMachine)
         {
-            m_goBackAction = inputActionMap.FindAction("Back");
+            m_goBackAction = inputActionMap.FindAction(InputActionNames.Back);
             m_pauseView = pauseView;
             m_inputActionMap = inputActionMap;
             m_stateMachine = stateMachine;
